@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Vida ♡ Calendario de Adviento (16 al 24 de Diciembre)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        hand: ['"Patrick Hand"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 15%, #3d1668 0%, #240c42 45%, #120524 100%);
+            min-height: 100vh;
+            color: #fdf4ff;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Estrellas titilantes */
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fef9c3;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            opacity: var(--op);
+        }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: var(--op); }
+            50% { transform: scale(1.5); opacity: 1; box-shadow: 0 0 10px #fde047; }
+        }
+
+        /* Luces cálidas de guirnalda */
+        .fairy-bulb {
+            animation: bulbGlow 2.8s ease-in-out infinite alternate;
+        }
+        @keyframes bulbGlow {
+            0% { opacity: 0.65; filter: drop-shadow(0 0 4px #fef08a); }
+            100% { opacity: 1; filter: drop-shadow(0 0 14px #fde047); }
+        }
+
+        /* Mariposas luminosas */
+        .magic-butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            will-change: transform, left, top;
+        }
+        .wing-l {
+            transform-origin: right center;
+            animation: flapL 0.3s ease-in-out infinite alternate;
+        }
+        .wing-r {
+            transform-origin: left center;
+            animation: flapR 0.3s ease-in-out infinite alternate;
+        }
+        @keyframes flapL {
+            from { transform: scaleX(1) rotateY(0deg); }
+            to { transform: scaleX(0.35) rotateY(50deg); }
+        }
+        @keyframes flapR {
+            from { transform: scaleX(1) rotateY(0deg); }
+            to { transform: scaleX(0.35) rotateY(-50deg); }
+        }
+
+        /* Corazón neón "Vida Mía" */
+        .neon-heart-glow {
+            filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.85)) drop-shadow(0 0 22px rgba(254, 240, 138, 0.6));
+            animation: pulseHeart 3s ease-in-out infinite alternate;
+        }
+        @keyframes pulseHeart {
+            0% { transform: scale(0.97); }
+            100% { transform: scale(1.03); }
+        }
+
+        /* Flotación suave para Pochoclo y Topo ilustrados */
+        @keyframes mascotBob {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .mascot-float {
+            animation: mascotBob 3.8s ease-in-out infinite;
+        }
+        .mascot-float-delayed {
+            animation: mascotBob 4.2s ease-in-out infinite;
+            animation-delay: -1.6s;
+        }
+
+        /* Sobres pastel morados y rosados */
+        .envelope-card {
+            position: relative;
+            border-radius: 14px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            box-shadow: 0 10px 22px rgba(9, 2, 20, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            overflow: hidden;
+        }
+        .envelope-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 16px 30px rgba(192, 132, 252, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        .envelope-card:active {
+            transform: scale(0.98);
+        }
+
+        .env-lavender {
+            background: linear-gradient(155deg, #c89df2 0%, #9f67d6 100%);
+            border: 1.5px solid rgba(243, 232, 255, 0.55);
+        }
+        .env-pink {
+            background: linear-gradient(155deg, #f3a6d8 0%, #d46eb0 100%);
+            border: 1.5px solid rgba(253, 242, 248, 0.6);
+        }
+        .env-opened {
+            box-shadow: 0 0 24px rgba(254, 240, 138, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.45);
+            border-color: #fef08a;
+        }
+
+        /* Animación de error en código PIN */
+        @keyframes shakePad {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-error {
+            animation: shakePad 0.35s ease-in-out;
+        }
+
+        /* Chispas doradas y violetas */
+        .sparkle-particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 60;
+            animation: sparkFly var(--dur) ease-out forwards;
+        }
+        @keyframes sparkFly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+        }
+
+        /* Nubes moradas inferiores */
+        .cloud-layer {
+            background: radial-gradient(ellipse at 50% 100%, rgba(192, 132, 252, 0.34) 0%, rgba(126, 34, 206, 0.16) 55%, transparent 80%);
+        }
+
+        /* Pergaminos flotantes de Bridgerton y Orgullo y Prejuicio */
+        .literary-quote-pill {
+            position: fixed;
+            z-index: 15;
+            backdrop-filter: blur(8px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.3s ease;
+            animation: quoteDrift var(--drift-dur, 9s) ease-in-out infinite alternate;
+        }
+        .literary-quote-pill:hover {
+            transform: scale(1.06) translateY(-3px) !important;
+            z-index: 35;
+            box-shadow: 0 0 24px rgba(254, 240, 138, 0.45);
+        }
+        @keyframes quoteDrift {
+            0% { transform: translate(0px, 0px) rotate(var(--rot-a, -1deg)); }
+            100% { transform: translate(var(--dx, 10px), var(--dy, -12px)) rotate(var(--rot-b, 1.5deg)); }
+        }
+
+        /* Scrollbar personalizada para el taller de edición */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(18, 5, 36, 0.6);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(216, 180, 254, 0.4);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between selection:bg-fuchsia-400/30 selection:text-white">
+
+    <!-- Capa de Estrellas, Frases Literarias y Mariposas -->
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+    <div id="literary-quotes-layer" class="fixed inset-0 pointer-events-none z-15 overflow-hidden"></div>
+    <div id="butterfly-layer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+    <!-- Guirnalda de Luces Cálidas Superior -->
+    <div class="relative z-10 w-full overflow-hidden pointer-events-none">
+        <svg class="w-full h-14 sm:h-16" viewBox="0 0 1200 70" preserveAspectRatio="none">
+            <path d="M0,12 Q300,55 600,16 T1200,14" fill="none" stroke="rgba(243,232,255,0.35)" stroke-width="2"/>
+            <circle class="fairy-bulb" cx="90" cy="24" r="5" fill="#fef08a"/>
+            <circle class="fairy-bulb" cx="210" cy="34" r="5.5" fill="#fde047" style="animation-delay: -0.6s"/>
+            <circle class="fairy-bulb" cx="340" cy="33" r="5" fill="#f5d0fe" style="animation-delay: -1.2s"/>
+            <circle class="fairy-bulb" cx="480" cy="22" r="5.5" fill="#fef08a" style="animation-delay: -0.3s"/>
+            <circle class="fairy-bulb" cx="620" cy="18" r="5" fill="#fde047" style="animation-delay: -1.5s"/>
+            <circle class="fairy-bulb" cx="760" cy="31" r="5.5" fill="#f5d0fe" style="animation-delay: -0.9s"/>
+            <circle class="fairy-bulb" cx="900" cy="34" r="5" fill="#fef08a" style="animation-delay: -1.8s"/>
+            <circle class="fairy-bulb" cx="1040" cy="25" r="5.5" fill="#fde047" style="animation-delay: -0.4s"/>
+            <circle class="fairy-bulb" cx="1150" cy="17" r="5" fill="#f5d0fe" style="animation-delay: -1.1s"/>
+        </svg>
+    </div>
+
+    <!-- Barra superior: Contador, Reproductor de Canción, Citas y Modo Pochoclo -->
+    <div class="relative z-20 max-w-6xl w-full mx-auto px-4 -mt-3 mb-2 flex flex-wrap justify-between items-center gap-2">
+        <div class="inline-flex items-center gap-2 bg-purple-950/75 backdrop-blur-md border border-purple-300/30 px-3.5 py-1.5 rounded-full text-xs text-purple-100 shadow-lg">
+            <span>💌</span>
+            <span>Sobres abiertos: <strong id="opened-count" class="text-amber-300">0 / 9</strong></span>
+        </div>
+
+        <!-- Reproductor Romántico de Fondo -->
+        <div class="inline-flex items-center gap-2 bg-purple-950/80 backdrop-blur-md border border-pink-300/35 px-3 py-1.5 rounded-full text-xs text-pink-100 shadow-lg">
+            <button type="button" id="btn-music-toggle" class="flex items-center gap-1.5 font-semibold text-amber-200 hover:text-white transition">
+                <span id="music-icon">🎵</span>
+                <span id="music-status-label">Poner nuestra canción</span>
+            </button>
+            <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.55" title="Volumen de la canción" class="w-14 sm:w-20 accent-pink-400 cursor-pointer">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-toggle-quotes" title="Mostrar u ocultar citas de Bridgerton y Orgullo y Prejuicio" class="inline-flex items-center gap-1.5 bg-purple-950/80 hover:bg-purple-800/85 backdrop-blur-md border border-amber-200/35 px-3 py-1.5 rounded-full text-xs text-amber-100 transition shadow-lg">
+                <span>📜</span>
+                <span id="quotes-toggle-label">Citas: On</span>
+            </button>
+
+            <button type="button" id="btn-creator-mode" class="inline-flex items-center gap-1.5 bg-purple-900/85 hover:bg-purple-800 backdrop-blur-md border border-fuchsia-300/45 px-3.5 py-1.5 rounded-full text-xs font-semibold text-fuchsia-100 transition shadow-lg cursor-pointer">
+                <span>🔑</span>
+                <span>Modo Pochoclo (Editar)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Elemento de audio oculto para canción MP3 opcional -->
+    <audio id="bg-audio-element" loop preload="auto"></audio>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+        <div class="bg-purple-950/95 border border-pink-300/50 text-pink-100 px-5 py-2 rounded-full shadow-2xl text-xs sm:text-sm flex items-center gap-2">
+            <span>🦋</span>
+            <span id="toast-text">Mensaje</span>
+        </div>
+    </div>
+
+    <!-- Encabezado Principal con Colibrí y Mariposa Luminosa -->
+    <header class="relative z-10 max-w-5xl w-full mx-auto px-4 pt-1 pb-3 text-center">
+        <div class="relative flex items-center justify-center">
+            <!-- Colibrí izquierdo -->
+            <div class="hidden sm:block absolute left-2 md:left-8 -top-3 w-24 h-24 pointer-events-none animate-pulse">
+                <svg viewBox="0 0 120 110" class="w-full h-full drop-shadow-[0_0_12px_rgba(244,114,182,0.6)]">
+                    <path d="M55 55 C35 30, 15 20, 8 28 C18 42, 35 55, 50 62 Z" fill="#c084fc" opacity="0.85"/>
+                    <path d="M60 58 C45 25, 32 10, 22 16 C28 34, 42 50, 55 62 Z" fill="#34d399" opacity="0.85"/>
+                    <path d="M52 62 C62 52, 76 54, 82 64 C74 76, 56 82, 42 92 C46 78, 48 68, 52 62 Z" fill="#f472b6"/>
+                    <circle cx="77" cy="58" r="7" fill="#2dd4bf"/>
+                    <line x1="83" y1="58" x2="108" y2="54" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M108 54 C108 54, 103 49, 103 46 C103 44, 105 43, 106.5 44 C108 43, 110 44, 110 46 C110 49, 108 54, 108 54 Z" fill="#fef08a"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="font-script text-5xl sm:text-7xl text-pink-100 drop-shadow-[0_0_18px_rgba(244,114,182,0.75)] leading-none">
+                    Mi Vida ♡
+                </h1>
+                <p class="font-hand text-xl sm:text-2xl text-purple-100 mt-1 tracking-wide">
+                    Del 16 al 24 de diciembre para recordarte cuánto te amo ♡
+                </p>
+                <p class="font-hand text-sm sm:text-base text-purple-200/85 mt-0.5 italic">
+                    Aunque la distancia nos separe, en cada detalle te llevo conmigo ♡
+                </p>
+            </div>
+
+            <!-- Mariposa morada derecha -->
+            <div class="hidden sm:block absolute right-2 md:right-8 -top-3 w-24 h-24 pointer-events-none">
+                <svg viewBox="0 0 110 100" class="w-full h-full drop-shadow-[0_0_15px_rgba(192,132,252,0.85)]">
+                    <g transform="rotate(18 55 50)">
+                        <path d="M55 50 C32 18, 8 24, 16 52 C8 74, 30 86, 55 62 Z" fill="#c084fc" stroke="#f5d0fe" stroke-width="1.5"/>
+                        <path d="M55 50 C78 18, 102 24, 94 52 C102 74, 80 86, 55 62 Z" fill="#a855f7" stroke="#f5d0fe" stroke-width="1.5"/>
+                        <circle cx="32" cy="42" r="3" fill="#fef08a" opacity="0.85"/>
+                        <circle cx="78" cy="42" r="3" fill="#fef08a" opacity="0.85"/>
+                        <line x1="55" y1="34" x2="55" y2="70" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Escenario Central: Pochoclo & Topo + 9 Sobres (16 al 24) + Cita Literaria -->
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 flex-1 flex flex-col justify-center">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-1">
+
+            <!-- COLUMNA IZQUIERDA: Corazón Neón "Vida Mía ♡" + Mascotas Pochoclo y Topo -->
+            <div class="lg:col-span-3 flex flex-col items-center justify-center gap-3 order-2 lg:order-1">
+                <div class="neon-heart-glow relative w-40 h-36 flex items-center justify-center select-none">
+                    <svg viewBox="0 0 160 145" class="w-full h-full">
+                        <path d="M80 132 C80 132, 16 90, 16 46 C16 24, 34 10, 54 10 C67 10, 76 18, 80 26 C84 18, 93 10, 106 10 C126 10, 144 24, 144 46 C144 90, 80 132, 80 132 Z" fill="rgba(168,85,247,0.18)" stroke="#fef08a" stroke-width="2.6"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center pt-1">
+                        <span class="font-script text-3xl font-bold text-amber-100">Vida Mía ♡</span>
+                        <span class="text-amber-200 text-xs mt-0.5">♡</span>
+                    </div>
+                </div>
+
+                <!-- Pareja Ilustrada: Pochoclo y Topo -->
+                <div class="flex items-end justify-center gap-3 bg-purple-950/60 backdrop-blur-md border border-purple-300/25 rounded-3xl px-4 py-3 shadow-[0_0_24px_rgba(192,132,252,0.22)] select-none">
+                    <!-- Pochoclo SVG -->
+                    <div class="mascot-float flex flex-col items-center">
+                        <svg viewBox="0 0 110 120" class="w-20 h-22 drop-shadow-[0_6px_12px_rgba(251,191,36,0.35)]">
+                            <circle cx="36" cy="36" r="18" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+                            <circle cx="56" cy="26" r="20" fill="#fffbeb" stroke="#fde047" stroke-width="1.5"/>
+                            <circle cx="76" cy="38" r="17" fill="#fef08a" stroke="#facc15" stroke-width="1.5"/>
+                            <circle cx="44" cy="48" r="16" fill="#fef3c7"/>
+                            <circle cx="66" cy="48" r="16" fill="#fef9c3"/>
+                            <polygon points="28,54 82,54 74,106 36,106" fill="#9333ea" stroke="#f3e8ff" stroke-width="1.8"/>
+                            <polygon points="40,54 50,54 48,106 42,106" fill="#f3e8ff" opacity="0.9"/>
+                            <polygon points="60,54 70,54 68,106 62,106" fill="#f3e8ff" opacity="0.9"/>
+                            <circle cx="48" cy="35" r="2.6" fill="#3b0764"/>
+                            <circle cx="64" cy="35" r="2.6" fill="#3b0764"/>
+                            <circle cx="49" cy="34" r="0.9" fill="#ffffff"/>
+                            <circle cx="65" cy="34" r="0.9" fill="#ffffff"/>
+                            <circle cx="43" cy="40" r="3.2" fill="#f472b6" opacity="0.65"/>
+                            <circle cx="69" cy="40" r="3.2" fill="#f472b6" opacity="0.65"/>
+                            <path d="M52 40 Q56 45 60 40" fill="none" stroke="#3b0764" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M55 86 C55 86, 46 79, 46 73 C46 70, 49 68, 52 68 C53.5 68, 54.5 69, 55 70.5 C55.5 69, 56.5 68, 58 68 C61 68, 64 70, 64 73 C64 79, 55 86, 55 86 Z" fill="#fef08a"/>
+                        </svg>
+                        <span class="font-hand text-base font-bold text-amber-200 -mt-1">Pochoclo 🍿</span>
+                    </div>
+
+                    <span class="text-pink-300 text-lg mb-8 animate-pulse">♡</span>
+
+                    <!-- Topo SVG -->
+                    <div class="mascot-float-delayed flex flex-col items-center">
+                        <svg viewBox="0 0 110 120" class="w-20 h-22 drop-shadow-[0_6px_12px_rgba(216,180,254,0.38)]">
+                            <ellipse cx="55" cy="70" rx="33" ry="36" fill="#4c3549" stroke="#e9d5ff" stroke-width="1.5"/>
+                            <ellipse cx="55" cy="76" rx="22" ry="24" fill="#d8b4fe" opacity="0.35"/>
+                            <ellipse cx="25" cy="72" rx="11" ry="7" transform="rotate(-20 25 72)" fill="#f9a8d4" stroke="#fdf2f8" stroke-width="1"/>
+                            <ellipse cx="85" cy="72" rx="11" ry="7" transform="rotate(20 85 72)" fill="#f9a8d4" stroke="#fdf2f8" stroke-width="1"/>
+                            <ellipse cx="41" cy="104" rx="10" ry="5.5" fill="#f9a8d4"/>
+                            <ellipse cx="69" cy="104" rx="10" ry="5.5" fill="#f9a8d4"/>
+                            <path d="M68 38 C61 31, 60 44, 68 41 C76 44, 75 31, 68 38 Z" fill="#c084fc" stroke="#f5d0fe" stroke-width="1"/>
+                            <circle cx="43" cy="54" r="8.5" fill="rgba(255,255,255,0.18)" stroke="#fef08a" stroke-width="1.8"/>
+                            <circle cx="67" cy="54" r="8.5" fill="rgba(255,255,255,0.18)" stroke="#fef08a" stroke-width="1.8"/>
+                            <line x1="51.5" y1="54" x2="58.5" y2="54" stroke="#fef08a" stroke-width="1.8"/>
+                            <path d="M39 54 Q43 50 47 54" fill="none" stroke="#fdf4ff" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M63 54 Q67 50 71 54" fill="none" stroke="#fdf4ff" stroke-width="2" stroke-linecap="round"/>
+                            <ellipse cx="55" cy="63" rx="6" ry="4.5" fill="#f472b6"/>
+                            <circle cx="53" cy="62" r="1.2" fill="#fce7f3"/>
+                            <circle cx="35" cy="63" r="3.5" fill="#f472b6" opacity="0.55"/>
+                            <circle cx="75" cy="63" r="3.5" fill="#f472b6" opacity="0.55"/>
+                            <path d="M55 92 C55 92, 44 84, 44 77 C44 73, 47.5 70.5, 51 70.5 C53 70.5, 54.3 71.8, 55 73.5 C55.7 71.8, 57 70.5, 59 70.5 C62.5 70.5, 66 73, 66 77 C66 84, 55 92, 55 92 Z" fill="#f0abfc" stroke="#ffffff" stroke-width="1"/>
+                        </svg>
+                        <span class="font-hand text-base font-bold text-pink-200 -mt-1">Topo 🦋</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA CENTRAL: Cuadrícula 3x3 de Sobres del 16 al 24 -->
+            <div class="lg:col-span-6 order-1 lg:order-2">
+                <div id="envelopes-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto">
+                    <!-- Se renderizan dinámicamente los 9 sobres del 16 al 24 -->
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Frase Romántica + Cita Literaria Interactiva -->
+            <div class="lg:col-span-3 flex flex-col items-center justify-center gap-4 order-3">
+                <p class="font-script text-3xl sm:text-4xl text-pink-100 text-center leading-tight drop-shadow-[0_0_12px_rgba(244,114,182,0.6)]">
+                    Y siempre,<br>siempre elijo<br>a ti ♡
+                </p>
+
+                <!-- Pergamino interactivo de Bridgerton / Orgullo y Prejuicio -->
+                <button type="button" id="featured-literary-card" class="group max-w-[235px] bg-purple-950/75 hover:bg-purple-900/90 backdrop-blur-md border border-amber-200/35 rounded-2xl p-3.5 text-center shadow-[0_0_20px_rgba(254,240,138,0.18)] transition transform hover:-translate-y-1 cursor-pointer">
+                    <span id="featured-quote-source" class="block text-[10px] uppercase tracking-widest text-amber-200/90 font-semibold mb-1">✨ Bridgerton</span>
+                    <p id="featured-quote-text" class="font-hand text-lg text-purple-100 leading-snug italic">
+                        «Ardo por ti.»
+                    </p>
+                    <span class="block text-[10px] text-pink-200/75 mt-1.5 group-hover:text-amber-200 transition">Toca para leer otra cita ♡</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Escena Inferior: Pingüinitos Abrazados, Frase Central, Laptop y Frasco "Te amo" -->
+    <footer class="relative z-10 cloud-layer w-full pt-3 pb-4 px-4 mt-2">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <!-- Dos Pingüinitos Abrazando un Corazón Brillante -->
+            <div class="flex items-end gap-2 select-none">
+                <svg viewBox="0 0 180 145" class="w-36 h-28 sm:w-44 sm:h-32 drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)]">
+                    <!-- Pingüino izquierdo (bufanda morada) -->
+                    <ellipse cx="58" cy="86" rx="34" ry="44" fill="#1e1b2e"/>
+                    <ellipse cx="62" cy="92" rx="22" ry="33" fill="#fdf4ff"/>
+                    <circle cx="58" cy="44" r="24" fill="#1e1b2e"/>
+                    <path d="M46 42 Q50 37 54 42" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M62 42 Q66 37 70 42" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                    <polygon points="55,47 63,47 59,53" fill="#fb923c"/>
+                    <circle cx="46" cy="48" r="3.5" fill="#f472b6" opacity="0.65"/>
+                    <rect x="37" y="61" width="42" height="11" rx="5" fill="#9333ea"/>
+                    <path d="M40 70 L34 94 L45 94 L48 70 Z" fill="#7e22ce"/>
+                    <ellipse cx="44" cy="128" rx="9" ry="5" fill="#fb923c"/>
+
+                    <!-- Pingüino derecho (moñito morado) -->
+                    <ellipse cx="116" cy="94" rx="29" ry="37" fill="#252038"/>
+                    <ellipse cx="112" cy="98" rx="19" ry="27" fill="#fdf4ff"/>
+                    <circle cx="114" cy="58" r="21" fill="#252038"/>
+                    <path d="M122 38 C115 32, 114 44, 122 41 C130 44, 129 32, 122 38 Z" fill="#c084fc"/>
+                    <path d="M102 56 Q106 52 110 56" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M116 56 Q120 52 124 56" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                    <polygon points="109,60 116,60 112.5,65" fill="#fb923c"/>
+                    <circle cx="123" cy="61" r="3.5" fill="#f472b6" opacity="0.65"/>
+                    <ellipse cx="124" cy="129" rx="8" ry="4.5" fill="#fb923c"/>
+
+                    <!-- Corazón luminoso entre ambos -->
+                    <path d="M87 104 C87 104, 71 92, 71 81 C71 75, 76 71, 81 71 C84 71, 86 73, 87 75 C88 73, 90 71, 93 71 C98 71, 103 75, 103 81 C103 92, 87 104, 87 104 Z" fill="#fef08a" filter="drop-shadow(0 0 10px #fde047)"/>
+                </svg>
+            </div>
+
+            <!-- Frase Central -->
+            <div class="text-center">
+                <p class="font-hand text-3xl sm:text-4xl text-purple-100 drop-shadow-[0_2px_10px_rgba(168,85,247,0.7)]">
+                    Feliz Adviento, mi amor ♡
+                </p>
+                <p class="text-[11px] text-purple-200/75 mt-1">
+                    Pochoclo & Topo • Ingresa el código numérico de cada día
+                </p>
+            </div>
+
+            <!-- Laptop + Frasco con Flores y Etiqueta "Te amo ♡" -->
+            <div class="flex items-end gap-2 select-none">
+                <svg viewBox="0 0 175 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]">
+                    <rect x="14" y="48" width="68" height="44" rx="5" fill="#3b1d5e" stroke="#d8b4fe" stroke-width="1.5"/>
+                    <rect x="19" y="53" width="58" height="34" rx="3" fill="#1e0b36"/>
+                    <path d="M48 79 C48 79, 38 71, 38 64 C38 60, 41 58, 44 58 C46 58, 47.5 59.5, 48 61 C48.5 59.5, 50 58, 52 58 C55 58, 58 60, 58 64 C58 71, 48 79, 48 79 Z" fill="none" stroke="#f472b6" stroke-width="2"/>
+                    <polygon points="8,92 88,92 94,100 2,100" fill="#a855f7"/>
+
+                    <rect x="102" y="96" width="58" height="8" rx="2" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1"/>
+                    <rect x="105" y="88" width="54" height="8" rx="2" fill="#a855f7" stroke="#f3e8ff" stroke-width="1"/>
+
+                    <line x1="126" y1="54" x2="116" y2="28" stroke="#86efac" stroke-width="2"/>
+                    <line x1="132" y1="54" x2="132" y2="22" stroke="#86efac" stroke-width="2"/>
+                    <line x1="138" y1="54" x2="148" y2="30" stroke="#86efac" stroke-width="2"/>
+                    <circle cx="116" cy="26" r="6" fill="#e879f9"/>
+                    <circle cx="132" cy="20" r="7" fill="#c084fc"/>
+                    <circle cx="148" cy="28" r="6" fill="#f472b6"/>
+
+                    <rect x="114" y="50" width="36" height="38" rx="8" fill="rgba(243,232,255,0.28)" stroke="#f3e8ff" stroke-width="1.5"/>
+                    <rect x="119" y="61" width="26" height="19" rx="3" fill="#fef3c7"/>
+                    <text x="132" y="71" font-size="6.5" font-family="sans-serif" font-weight="bold" fill="#4c1d95" text-anchor="middle">Te amo</text>
+                    <text x="132" y="78" font-size="7" fill="#db2777" text-anchor="middle">♡</text>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL 1: TECLADO NUMÉRICO PARA DESBLOQUEAR SOBRE ================= -->
+    <div id="modal-pin" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div id="pin-card" class="bg-[#230c40] border border-pink-300/40 rounded-3xl max-w-xs w-full p-6 text-center shadow-[0_0_50px_rgba(217,70,239,0.35)]">
+            <div class="flex justify-between items-center mb-1">
+                <span id="pin-day-badge" class="text-xs uppercase tracking-widest bg-pink-500/25 border border-pink-300/30 text-pink-200 px-3 py-0.5 rounded-full font-semibold">Día 16</span>
+                <button type="button" onclick="closeModal('modal-pin')" class="text-purple-200 hover:text-white p-1">✕</button>
+            </div>
+
+            <div class="text-3xl my-2">🔐💌</div>
+            <h3 class="font-hand text-2xl text-pink-100">Código Secreto del Día</h3>
+            <p id="pin-clue-text" class="text-xs text-purple-200/80 mt-1 mb-4 italic">Pista: ...</p>
+
+            <!-- Indicador de 4 dígitos ingresados -->
+            <div class="flex justify-center gap-3 mb-5">
+                <div class="pin-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-purple-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="pin-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-purple-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="pin-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-purple-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="pin-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-purple-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+            </div>
+
+            <!-- Teclado numérico táctil -->
+            <div class="grid grid-cols-3 gap-2.5 max-w-[230px] mx-auto">
+                <button type="button" onclick="pressDigit('1')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">1</button>
+                <button type="button" onclick="pressDigit('2')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">2</button>
+                <button type="button" onclick="pressDigit('3')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">3</button>
+                <button type="button" onclick="pressDigit('4')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">4</button>
+                <button type="button" onclick="pressDigit('5')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">5</button>
+                <button type="button" onclick="pressDigit('6')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">6</button>
+                <button type="button" onclick="pressDigit('7')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">7</button>
+                <button type="button" onclick="pressDigit('8')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">8</button>
+                <button type="button" onclick="pressDigit('9')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">9</button>
+                <button type="button" onclick="clearPin()" class="h-12 rounded-2xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/30 text-xs font-semibold text-rose-200 active:scale-95 transition">Borrar</button>
+                <button type="button" onclick="pressDigit('0')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-purple-300/25 text-lg font-semibold text-white active:scale-95 transition">0</button>
+                <button type="button" onclick="backspacePin()" class="h-12 rounded-2xl bg-purple-800/60 hover:bg-purple-700/80 border border-purple-300/25 text-base font-semibold text-purple-200 active:scale-95 transition">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: CARTA Y REGALO ABIERTO ================= -->
+    <div id="modal-gift" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-gradient-to-b from-[#2e1052] to-[#1a0733] border-2 border-pink-300/50 rounded-3xl max-w-md w-full p-6 sm:p-7 text-center shadow-[0_0_60px_rgba(244,114,182,0.4)] relative">
+            <button type="button" onclick="closeModal('modal-gift')" class="absolute top-4 right-4 text-purple-200 hover:text-white p-1">✕</button>
+            
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-300/20 border border-amber-200/40 text-amber-200 text-xs font-semibold mb-3">
+                <span>🦋</span> <span id="gift-day-label">16 de Diciembre</span> <span>♡</span>
+            </div>
+
+            <h3 id="gift-title" class="font-script text-4xl text-pink-100 mb-3">Para mi Topo hermosa</h3>
+
+            <div class="bg-purple-950/75 border border-purple-300/25 rounded-2xl p-4 sm:p-5 mb-4 text-left shadow-inner">
+                <p id="gift-message" class="font-hand text-lg sm:text-xl text-purple-50 leading-relaxed whitespace-pre-line">
+                    Mensaje...
+                </p>
+            </div>
+
+            <!-- Cupón / Regalo Especial -->
+            <div class="bg-gradient-to-r from-purple-600/35 via-pink-500/35 to-amber-500/30 border border-amber-200/45 rounded-2xl p-4 mb-4">
+                <span class="block text-[10px] uppercase tracking-widest text-amber-200 font-bold mb-1">🎁 Sorpresa del Día</span>
+                <p id="gift-reward" class="text-sm sm:text-base font-semibold text-white">
+                    Regalo sorpresa
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <button type="button" onclick="closeModal('modal-gift')" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white font-semibold text-sm shadow-lg transition">
+                    Guardar en mi corazón ♡
+                </button>
+                <button type="button" id="btn-edit-single-gift" class="w-full sm:w-auto px-4 py-2.5 rounded-full bg-purple-950/80 hover:bg-purple-800 border border-purple-300/35 text-purple-200 text-xs font-medium transition">
+                    ✏️ Editar este regalo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2B: TECLADO CLAVE MAESTRA PARA EDICIÓN ================= -->
+    <div id="modal-master-pin" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div id="master-pin-card" class="bg-[#230c40] border border-amber-300/45 rounded-3xl max-w-xs w-full p-6 text-center shadow-[0_0_55px_rgba(251,191,36,0.28)]">
+            <div class="flex justify-between items-center mb-1">
+                <span class="text-[11px] uppercase tracking-widest bg-amber-400/20 border border-amber-300/35 text-amber-200 px-3 py-0.5 rounded-full font-semibold">Acceso Pochoclo</span>
+                <button type="button" onclick="closeModal('modal-master-pin')" class="text-purple-200 hover:text-white p-1">✕</button>
+            </div>
+
+            <div class="text-3xl my-2">🛡️🔑</div>
+            <h3 class="font-hand text-2xl text-amber-100">Contraseña Maestra</h3>
+            <p class="text-xs text-purple-200/80 mt-1 mb-4">Ingresa tu clave de 4 dígitos para editar regalos y claves</p>
+
+            <div class="flex justify-center gap-3 mb-5">
+                <div class="master-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-amber-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="master-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-amber-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="master-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-amber-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+                <div class="master-dot w-11 h-12 rounded-xl bg-purple-950/90 border-2 border-amber-300/40 flex items-center justify-center text-xl font-bold text-amber-200">•</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 max-w-[230px] mx-auto">
+                <button type="button" onclick="pressMasterDigit('1')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">1</button>
+                <button type="button" onclick="pressMasterDigit('2')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">2</button>
+                <button type="button" onclick="pressMasterDigit('3')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">3</button>
+                <button type="button" onclick="pressMasterDigit('4')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">4</button>
+                <button type="button" onclick="pressMasterDigit('5')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">5</button>
+                <button type="button" onclick="pressMasterDigit('6')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">6</button>
+                <button type="button" onclick="pressMasterDigit('7')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">7</button>
+                <button type="button" onclick="pressMasterDigit('8')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">8</button>
+                <button type="button" onclick="pressMasterDigit('9')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">9</button>
+                <button type="button" onclick="clearMasterPin()" class="h-12 rounded-2xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/30 text-xs font-semibold text-rose-200 active:scale-95 transition">Borrar</button>
+                <button type="button" onclick="pressMasterDigit('0')" class="h-12 rounded-2xl bg-purple-900/75 hover:bg-purple-700/80 border border-amber-300/25 text-lg font-semibold text-white active:scale-95 transition">0</button>
+                <button type="button" onclick="backspaceMasterPin()" class="h-12 rounded-2xl bg-purple-800/60 hover:bg-purple-700/80 border border-amber-300/25 text-base font-semibold text-purple-200 active:scale-95 transition">⌫</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: TALLER DE POCHOCLO & TOPO (EDICIÓN COMPLETA) ================= -->
+    <div id="modal-creator" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4">
+        <div class="bg-[#210b3d] border border-purple-300/45 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- Encabezado con Mini Pochoclo & Topo -->
+            <div class="px-5 py-4 border-b border-purple-300/20 flex items-center justify-between bg-purple-950/85">
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-1 bg-purple-900/85 border border-pink-300/35 rounded-2xl px-2.5 py-1.5 shrink-0">
+                        <svg viewBox="0 0 80 85" class="w-9 h-9">
+                            <circle cx="28" cy="26" r="13" fill="#fef9c3" stroke="#fde047" stroke-width="1.4"/>
+                            <circle cx="42" cy="19" r="14" fill="#fffbeb" stroke="#fde047" stroke-width="1.4"/>
+                            <circle cx="55" cy="27" r="12" fill="#fef08a" stroke="#facc15" stroke-width="1.4"/>
+                            <polygon points="20,38 60,38 54,78 26,78" fill="#9333ea" stroke="#f3e8ff" stroke-width="1.5"/>
+                            <circle cx="35" cy="25" r="2" fill="#3b0764"/>
+                            <circle cx="47" cy="25" r="2" fill="#3b0764"/>
+                            <path d="M38 29 Q41 33 44 29" fill="none" stroke="#3b0764" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-xs text-pink-200">♡</span>
+                        <svg viewBox="0 0 80 85" class="w-9 h-9">
+                            <ellipse cx="40" cy="49" rx="24" ry="26" fill="#4c3549" stroke="#e9d5ff" stroke-width="1.4"/>
+                            <circle cx="31" cy="38" r="6" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+                            <circle cx="49" cy="38" r="6" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+                            <line x1="37" y1="38" x2="43" y2="38" stroke="#fef08a" stroke-width="1.5"/>
+                            <path d="M28 38 Q31 35 34 38" fill="none" stroke="#fdf4ff" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M46 38 Q49 35 52 38" fill="none" stroke="#fdf4ff" stroke-width="1.6" stroke-linecap="round"/>
+                            <ellipse cx="40" cy="45" rx="4.5" ry="3.2" fill="#f472b6"/>
+                            <path d="M40 66 C40 66, 32 60, 32 55 C32 52, 35 50, 37.5 50 C39 50, 39.7 51, 40 52 C40.3 51, 41 50, 42.5 50 C45 50, 48 52, 48 55 C48 60, 40 66, 40 66 Z" fill="#f0abfc"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-script text-3xl text-pink-100 font-bold leading-none">Taller de Pochoclo & Topo 🍿🦋</h3>
+                        <p class="text-xs text-purple-200/80 mt-1">Edita cada regalo, clave diaria, contraseña maestra y nuestra canción</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-creator')" class="text-purple-200 hover:text-white text-lg p-1">✕</button>
+            </div>
+
+            <!-- Contenido Desplazable -->
+            <div id="creator-list" class="custom-scroll p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- Se genera dinámicamente -->
+            </div>
+
+            <!-- Pie de Acciones -->
+            <div class="px-5 py-3.5 border-t border-purple-300/20 bg-purple-950/85 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="resetAllOpened()" class="text-xs text-rose-300 hover:text-rose-200 underline cursor-pointer">
+                    Volver a cerrar los 9 sobres
+                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="saveCreatorChanges()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition cursor-pointer">
+                        💾 Guardar cambios aquí
+                    </button>
+                    <button type="button" onclick="exportHtmlForGithub()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white text-xs font-semibold shadow-lg transition cursor-pointer">
+                        📋 Copiar código HTML listo para GitHub
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURACIÓN PRINCIPAL (CLAVE MAESTRA, DÍAS 16-24 Y CANCIÓN)
+        // ==========================================
+        const DEFAULT_MASTER_PIN = "7394";
+
+        const DEFAULT_SONG_CONFIG = {
+            title: "Nuestra Melodía de Adviento ♡",
+            url: "" // Puedes escribir aquí el nombre de tu archivo MP3 en GitHub (ej: "cancion.mp3")
+        };
+
+        const DEFAULT_DAYS_DATA = [
+            {
+                day: 16,
+                pin: "8419",
+                clue: "Hoy empieza nuestra cuenta regresiva... pídele el primer código secreto a Pochoclo ♡",
+                title: "16 de Diciembre • El comienzo de nuestra magia",
+                message: "Mi Topo hermosa, hoy abrimos el primer sobre de estos 9 días hacia Navidad. Aunque estemos lejos, cada pensamiento mío viaja directo hacia ti en España.",
+                reward: "Vale por una videollamada nocturna con chocolate caliente y mil besos 🍫💜",
+                theme: "lavender"
+            },
+            {
+                day: 17,
+                pin: "3072",
+                clue: "Una melodía que nos une a miles de kilómetros... pide la clave del día 17 🎶",
+                title: "17 de Diciembre • Nuestra canción a la distancia",
+                message: "Me inspiras cada día con tu sonrisa y tu forma tan bonita de ver la vida. Gracias por hacer que hasta los días más largos tengan sentido.",
+                reward: "Una playlist hecha solo para ti y una dedicatoria sorpresa 🎵✨",
+                theme: "pink"
+            },
+            {
+                day: 18,
+                pin: "5914",
+                clue: "Dos pingüinitos abrazados cuidan esta clave... pídesela a Pochoclo 🐧",
+                title: "18 de Diciembre • Un abrazo que cruza el océano",
+                message: "Si pudiera pedir un deseo ahora mismo, sería teletransportarme a tu lado para abrazarte fuerte y no soltarte en toda la noche.",
+                reward: "Vale por un abrazo infinito y una tarde entera de películas juntos 🎬🍿",
+                theme: "pink"
+            },
+            {
+                day: 19,
+                pin: "7268",
+                clue: "Como un ramo de flores moradas que nunca se marchitan... pide la clave 19 🌸",
+                title: "19 de Diciembre • Pequeños detalles que hacen grande nuestro amor",
+                message: "Amo cada conversación contigo, cada risa espontánea y la calma tan bonita que me das con solo escuchar tu voz.",
+                reward: "Una carta escrita a mano que guardaré para entregártela en persona 💌🌷",
+                theme: "pink"
+            },
+            {
+                day: 20,
+                pin: "9143",
+                clue: "Una estrella dorada brilla sobre este sobre... pide la clave del 20 ⭐",
+                title: "20 de Diciembre • Tú eres mi estrella favorita",
+                message: "Cada vez que miro el cielo nocturno pienso en que compartimos las mismas estrellas, y eso hace que la distancia se sienta un poquito más corta.",
+                reward: "Vale por una cena romántica en nuestro lugar favorito cuando nos veamos 🕯️🍝",
+                theme: "lavender"
+            },
+            {
+                day: 21,
+                pin: "2856",
+                clue: "Notas musicales flotan en este sobre lavanda... pide la clave del día 21 🎼",
+                title: "21 de Diciembre • Ya falta muy poquito para Navidad",
+                message: "Gracias por creer en mí, por acompañarme en cada paso y por compartir tus sueños conmigo. Eres mi persona favorita en el mundo.",
+                reward: "Vale por un deseo libre: tú eliges qué hacemos nuestra próxima cita ✨🦋",
+                theme: "lavender"
+            },
+            {
+                day: 22,
+                pin: "6401",
+                clue: "Otro pingüinito enamorado guarda la llave de hoy... pídela para el 22 🐧♡",
+                title: "22 de Diciembre • Contando los momentos para verte",
+                message: "No importa cuántos kilómetros haya en el mapa, mi corazón siempre está exactamente donde estás tú, mi Topo preciosa.",
+                reward: "Vale por un desayuno sorpresa en la cama lleno de cosas ricas 🥐☕",
+                theme: "pink"
+            },
+            {
+                day: 23,
+                pin: "1985",
+                clue: "Una florecita blanca protege la víspera de Nochebuena... pide la clave 23 🌼",
+                title: "23 de Diciembre • Víspera de Nochebuena contigo",
+                message: "Mañana es Navidad y mi mayor regalo ya lo tengo desde el día en que llegaste a mi vida. Te amo más de lo que caben en mil cartas.",
+                reward: "Vale por una escapada de fin de semana juntos a donde tú quieras 🚗💜",
+                theme: "lavender"
+            },
+            {
+                day: 24,
+                pin: "4729",
+                clue: "El gran regalo de Navidad espera dentro... pide la última clave secreta 🎁🎄",
+                title: "24 de Diciembre • ¡Feliz Navidad, Vida Mía! 🎄💜",
+                message: "¡Llegamos al 24 de diciembre, mi amor! Gracias por estos 9 días mágicos y por ser el regalo más hermoso de mi vida. Y siempre, siempre te elijo a ti, hoy y todos los días.",
+                reward: "🎁 GRAN REGALO DE NAVIDAD: Todo mi corazón, un viaje/encuentro inolvidable y una sorpresa especial preparada para ti 🦋✨",
+                theme: "pink"
+            }
+        ];
+
+        const STORAGE_KEY_DATA = "adviento_pochoclo_topo_v3";
+        const STORAGE_KEY_OPENED = "adviento_pochoclo_opened_v3";
+        const STORAGE_KEY_SONG = "adviento_pochoclo_song_v3";
+        const STORAGE_KEY_MASTER = "adviento_pochoclo_master_v3";
+
+        let daysData = [];
+        let openedDays = [];
+        let songConfig = { ...DEFAULT_SONG_CONFIG };
+        let masterPin = DEFAULT_MASTER_PIN;
+
+        let activeDayForPin = null;
+        let currentPinInput = "";
+        let currentMasterInput = "";
+        let focusedEditDay = null;
+
+        // ==========================================
+        // 2. CARGA Y GUARDADO EN LOCALSTORAGE
+        // ==========================================
+        function loadAppState() {
+            try {
+                const savedDays = localStorage.getItem(STORAGE_KEY_DATA);
+                daysData = savedDays ? JSON.parse(savedDays) : JSON.parse(JSON.stringify(DEFAULT_DAYS_DATA));
+            } catch (e) {
+                daysData = JSON.parse(JSON.stringify(DEFAULT_DAYS_DATA));
+            }
+
+            try {
+                const savedOpened = localStorage.getItem(STORAGE_KEY_OPENED);
+                openedDays = savedOpened ? JSON.parse(savedOpened) : [];
+            } catch (e) {
+                openedDays = [];
+            }
+
+            try {
+                const savedSong = localStorage.getItem(STORAGE_KEY_SONG);
+                songConfig = savedSong ? { ...DEFAULT_SONG_CONFIG, ...JSON.parse(savedSong) } : { ...DEFAULT_SONG_CONFIG };
+            } catch (e) {
+                songConfig = { ...DEFAULT_SONG_CONFIG };
+            }
+
+            try {
+                const savedMaster = localStorage.getItem(STORAGE_KEY_MASTER);
+                masterPin = (savedMaster && /^\d{4}$/.test(savedMaster)) ? savedMaster : DEFAULT_MASTER_PIN;
+            } catch (e) {
+                masterPin = DEFAULT_MASTER_PIN;
+            }
+        }
+
+        function saveOpenedState() {
+            localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify(openedDays));
+        }
+
+        // ==========================================
+        // 3. REPRODUCTOR DE CANCIÓN ROMÁNTICA DE FONDO
+        // ==========================================
+        let isMusicPlaying = false;
+        let musicBoxCtx = null;
+        let musicBoxTimer = null;
+        let melodyStep = 0;
+
+        const ROMANTIC_NOTES = [
+            329.63, 392.00, 493.88, 523.25, 493.88, 392.00,
+            293.66, 392.00, 493.88, 587.33, 493.88, 392.00,
+            261.63, 329.63, 392.00, 493.88, 440.00, 392.00,
+            329.63, 392.00, 440.00, 392.00, 329.63, 293.66
+        ];
+
+        function setupAudioPlayer() {
+            const btn = document.getElementById('btn-music-toggle');
+            const volSlider = document.getElementById('music-volume');
+            const audioEl = document.getElementById('bg-audio-element');
+
+            if (songConfig.url && songConfig.url.trim() !== '') {
+                audioEl.src = songConfig.url.trim();
+            }
+            audioEl.volume = parseFloat(volSlider.value);
+
+            btn.addEventListener('click', () => {
+                if (isMusicPlaying) {
+                    stopBackgroundMusic();
+                } else {
+                    startBackgroundMusic();
+                }
+            });
+
+            volSlider.addEventListener('input', (e) => {
+                audioEl.volume = parseFloat(e.target.value);
+            });
+        }
+
+        function startBackgroundMusic() {
+            const audioEl = document.getElementById('bg-audio-element');
+            const vol = parseFloat(document.getElementById('music-volume').value);
+
+            if (songConfig.url && songConfig.url.trim() !== '') {
+                audioEl.src = songConfig.url.trim();
+                audioEl.volume = vol;
+                audioEl.play().then(() => {
+                    isMusicPlaying = true;
+                    updateMusicButtonUI(true);
+                    showToast(`🎵 Sonando: ${songConfig.title}`);
+                }).catch(() => {
+                    startMusicBoxSynth();
+                });
+            } else {
+                startMusicBoxSynth();
+            }
+        }
+
+        function startMusicBoxSynth() {
+            try {
+                if (!musicBoxCtx) {
+                    musicBoxCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (musicBoxCtx.state === 'suspended') {
+                    musicBoxCtx.resume();
+                }
+                isMusicPlaying = true;
+                updateMusicButtonUI(true);
+                showToast(`🎵 Sonando: ${songConfig.title}`);
+
+                clearInterval(musicBoxTimer);
+                playSingleMusicBoxNote();
+                musicBoxTimer = setInterval(playSingleMusicBoxNote, 680);
+            } catch (err) {
+                showToast('Toca de nuevo para activar el sonido 🎵');
+            }
+        }
+
+        function playSingleMusicBoxNote() {
+            if (!isMusicPlaying || !musicBoxCtx) return;
+            const vol = parseFloat(document.getElementById('music-volume').value);
+            if (vol <= 0.01) return;
+
+            const freq = ROMANTIC_NOTES[melodyStep % ROMANTIC_NOTES.length];
+            melodyStep++;
+
+            const now = musicBoxCtx.currentTime;
+            const osc = musicBoxCtx.createOscillator();
+            const overtone = musicBoxCtx.createOscillator();
+            const gain = musicBoxCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09 * vol, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+            osc.connect(gain);
+            overtone.connect(gain);
+            gain.connect(musicBoxCtx.destination);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + 1.65);
+            overtone.stop(now + 1.65);
+        }
+
+        function stopBackgroundMusic() {
+            const audioEl = document.getElementById('bg-audio-element');
+            audioEl.pause();
+            clearInterval(musicBoxTimer);
+            isMusicPlaying = false;
+            updateMusicButtonUI(false);
+        }
+
+        function updateMusicButtonUI(playing) {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-status-label');
+            if (playing) {
+                icon.textContent = '⏸️';
+                label.textContent = songConfig.title || 'Sonando nuestra canción ♡';
+            } else {
+                icon.textContent = '🎵';
+                label.textContent = 'Poner nuestra canción';
+            }
+        }
+
+        // ==========================================
+        // 4. ESTRELLAS, CITAS LITERARIAS Y MARIPOSAS
+        // ==========================================
+        const LITERARY_QUOTES = [
+            {
+                text: "«Ardo por ti.»",
+                source: "Bridgerton • Daphne & Simon",
+                pos: { top: "14%", left: "2%" }
+            },
+            {
+                text: "«Me ha hechizado usted en cuerpo y alma, y la amo, la amo, la amo.»",
+                source: "Orgullo y Prejuicio • Sr. Darcy",
+                pos: { top: "14%", right: "2%" }
+            },
+            {
+                text: "«Eres la perdición de mi existencia y el objeto de todos mis deseos.»",
+                source: "Bridgerton • Anthony Bridgerton",
+                pos: { top: "36%", left: "1.5%" }
+            },
+            {
+                text: "«En vano he luchado. Ya no lo haré más. Mis sentimientos no se pueden reprimir.»",
+                source: "Orgullo y Prejuicio • Sr. Darcy",
+                pos: { top: "35%", right: "1.5%" }
+            },
+            {
+                text: "«No importa cuánto nos separe la distancia, mi corazón siempre encuentra el camino hacia ti.»",
+                source: "Bridgerton • Carta de Amor",
+                pos: { bottom: "22%", left: "2%" }
+            },
+            {
+                text: "«Mi afecto y mis deseos no han cambiado, pero una palabra suya me silenciará para siempre.»",
+                source: "Orgullo y Prejuicio • Jane Austen",
+                pos: { bottom: "22%", right: "2%" }
+            }
+        ];
+
+        let quotesVisible = true;
+        let featuredQuoteIdx = 0;
+
+        function initLiteraryQuotes() {
+            const layer = document.getElementById('literary-quotes-layer');
+            layer.innerHTML = '';
+
+            LITERARY_QUOTES.forEach((q, idx) => {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 'literary-quote-pill hidden xl:block pointer-events-auto max-w-[225px] text-left bg-purple-950/60 hover:bg-purple-900/90 border border-amber-200/30 rounded-2xl px-3.5 py-2.5 shadow-[0_0_18px_rgba(192,132,252,0.2)] cursor-pointer';
+
+                if (q.pos.top) pill.style.top = q.pos.top;
+                if (q.pos.bottom) pill.style.bottom = q.pos.bottom;
+                if (q.pos.left) pill.style.left = q.pos.left;
+                if (q.pos.right) pill.style.right = q.pos.right;
+
+                pill.style.setProperty('--drift-dur', `${7 + (idx % 4) * 1.6}s`);
+                pill.style.setProperty('--dx', `${idx % 2 === 0 ? 8 : -8}px`);
+                pill.style.setProperty('--dy', `${idx % 3 === 0 ? -9 : 8}px`);
+                pill.style.setProperty('--rot-a', `${idx % 2 === 0 ? -1.2 : 1.1}deg`);
+                pill.style.setProperty('--rot-b', `${idx % 2 === 0 ? 1.2 : -1.1}deg`);
+
+                pill.innerHTML = `
+                    <span class="block font-hand text-base text-purple-50 leading-tight italic">${escapeHtml(q.text)}</span>
+                    <span class="block text-[10px] text-amber-200/85 font-semibold mt-1 tracking-wide">${escapeHtml(q.source)}</span>
+                `;
+
+                pill.addEventListener('click', () => {
+                    featuredQuoteIdx = idx;
+                    updateFeaturedQuoteCard();
+                    spawnButterfly(window.innerWidth / 2, window.innerHeight * 0.35, false);
+                    showToast(`${q.source}: ${q.text}`);
+                });
+
+                layer.appendChild(pill);
+            });
+
+            updateFeaturedQuoteCard();
+            document.getElementById('featured-literary-card').addEventListener('click', () => {
+                featuredQuoteIdx = (featuredQuoteIdx + 1) % LITERARY_QUOTES.length;
+                updateFeaturedQuoteCard();
+                spawnButterfly(window.innerWidth * 0.75, window.innerHeight * 0.45, false);
+            });
+
+            document.getElementById('btn-toggle-quotes').addEventListener('click', () => {
+                quotesVisible = !quotesVisible;
+                layer.style.opacity = quotesVisible ? '1' : '0';
+                layer.style.pointerEvents = quotesVisible ? 'auto' : 'none';
+                document.getElementById('quotes-toggle-label').textContent = quotesVisible ? 'Citas: On' : 'Citas: Off';
+                showToast(quotesVisible ? '📜 Frases románticas activadas' : '📜 Frases ocultas');
+            });
+
+            setInterval(() => {
+                featuredQuoteIdx = (featuredQuoteIdx + 1) % LITERARY_QUOTES.length;
+                updateFeaturedQuoteCard();
+            }, 12000);
+        }
+
+        function updateFeaturedQuoteCard() {
+            const item = LITERARY_QUOTES[featuredQuoteIdx];
+            if (!item) return;
+            document.getElementById('featured-quote-source').textContent = `✨ ${item.source}`;
+            document.getElementById('featured-quote-text').textContent = item.text;
+        }
+
+        const butterflies = [];
+
+        function initSkyAndButterflies() {
+            const starfield = document.getElementById('starfield');
+            for (let i = 0; i < 65; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random() * 2.6 + 1;
+                s.style.width = `${size}px`;
+                s.style.height = `${size}px`;
+                s.style.left = `${Math.random() * 100}%`;
+                s.style.top = `${Math.random() * 82}%`;
+                s.style.setProperty('--dur', `${Math.random() * 3.5 + 2}s`);
+                s.style.setProperty('--op', `${Math.random() * 0.65 + 0.2}`);
+                starfield.appendChild(s);
+            }
+
+            for (let i = 0; i < 5; i++) {
+                spawnButterfly(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7, true);
+            }
+            animateButterflies();
+        }
+
+        function spawnButterfly(x, y, persistent = false) {
+            const layer = document.getElementById('butterfly-layer');
+            const el = document.createElement('div');
+            el.className = 'magic-butterfly';
+            const isPink = Math.random() > 0.5;
+            const c1 = isPink ? '#f5d0fe' : '#d8b4fe';
+            const c2 = isPink ? '#e879f9' : '#a855f7';
+
+            el.innerHTML = `
+                <svg width="28" height="24" viewBox="0 0 40 34" style="filter: drop-shadow(0 0 8px ${c2}); overflow: visible;">
+                    <g class="wing-l"><path d="M20 17 C12 4, 2 6, 5 18 C2 26, 11 31, 20 21 Z" fill="${c1}" stroke="${c2}" stroke-width="1"/></g>
+                    <g class="wing-r"><path d="M20 17 C28 4, 38 6, 35 18 C38 26, 29 31, 20 21 Z" fill="${c1}" stroke="${c2}" stroke-width="1"/></g>
+                    <line x1="20" y1="11" x2="20" y2="24" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            `;
+            layer.appendChild(el);
+
+            butterflies.push({
+                el, x, y,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: persistent ? (Math.random() - 0.5) * 1.1 : -(1.3 + Math.random() * 1.4),
+                angle: Math.random() * Math.PI * 2,
+                persistent,
+                life: persistent ? Infinity : 210
+            });
+        }
+
+        function animateButterflies() {
+            for (let i = butterflies.length - 1; i >= 0; i--) {
+                const b = butterflies[i];
+                b.angle += 0.045;
+                b.x += b.vx + Math.sin(b.angle) * 0.8;
+                b.y += b.vy + Math.cos(b.angle * 0.8) * 0.6;
+
+                if (b.persistent) {
+                    if (b.x < 15) b.vx = Math.abs(b.vx);
+                    if (b.x > window.innerWidth - 35) b.vx = -Math.abs(b.vx);
+                    if (b.y < 20) b.vy = Math.abs(b.vy);
+                    if (b.y > window.innerHeight - 50) b.vy = -Math.abs(b.vy);
+                } else {
+                    b.life--;
+                    if (b.life < 45) b.el.style.opacity = `${b.life / 45}`;
+                    if (b.life <= 0) {
+                        b.el.remove();
+                        butterflies.splice(i, 1);
+                        continue;
+                    }
+                }
+                b.el.style.left = `${b.x}px`;
+                b.el.style.top = `${b.y}px`;
+                b.el.style.transform = `rotate(${Math.sin(b.angle) * 14}deg)`;
+            }
+            requestAnimationFrame(animateButterflies);
+        }
+
+        function spawnSparkles(x, y, count = 24) {
+            const colors = ['#fef08a', '#f5d0fe', '#c084fc', '#f472b6'];
+            for (let i = 0; i < count; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'sparkle-particle';
+                const size = Math.random() * 5 + 2.5;
+                const color = colors[i % colors.length];
+                sp.style.width = `${size}px`;
+                sp.style.height = `${size}px`;
+                sp.style.left = `${x}px`;
+                sp.style.top = `${y}px`;
+                sp.style.background = color;
+                sp.style.boxShadow = `0 0 10px ${color}`;
+                sp.style.setProperty('--dur', `${Math.random() * 1.1 + 0.7}s`);
+                sp.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
+                sp.style.setProperty('--dy', `${-(Math.random() * 160 + 30)}px`);
+                document.body.appendChild(sp);
+                setTimeout(() => sp.remove(), 1900);
+            }
+        }
+
+        // ==========================================
+        // 5. RENDERIZADO DE LOS 9 SOBRES (16 AL 24)
+        // ==========================================
+        function getDayDecorationSVG(day) {
+            const decos = {
+                16: `<circle cx="18" cy="18" r="5" fill="#e879f9" opacity="0.8"/><circle cx="18" cy="18" r="2" fill="#fef08a"/>`,
+                17: `<path d="M12 24 L12 12 L22 10 L22 22" fill="none" stroke="#4c1d95" stroke-width="1.8"/><circle cx="10" cy="24" r="2.5" fill="#4c1d95"/><circle cx="20" cy="22" r="2.5" fill="#4c1d95"/>`,
+                18: `<ellipse cx="16" cy="18" rx="6" ry="8" fill="#1e1b2e"/><ellipse cx="16" cy="19" rx="3.8" ry="5.5" fill="#fff"/><polygon points="14,14 18,14 16,16.5" fill="#fb923c"/>`,
+                19: `<line x1="16" y1="26" x2="16" y2="12" stroke="#15803d" stroke-width="1.8"/><circle cx="16" cy="11" r="4.5" fill="#fdf4ff"/>`,
+                20: `<polygon points="16,8 18.5,14 25,14 19.5,18 21.5,24 16,20.5 10.5,24 12.5,18 7,14 13.5,14" fill="#fef08a"/>`,
+                21: `<path d="M10 22 L10 12 L18 10 L18 20" fill="none" stroke="#fdf4ff" stroke-width="1.6"/><circle cx="8.5" cy="22" r="2" fill="#fdf4ff"/><circle cx="16.5" cy="20" r="2" fill="#fdf4ff"/>`,
+                22: `<ellipse cx="16" cy="18" rx="6" ry="8" fill="#1e1b2e"/><ellipse cx="16" cy="19" rx="3.8" ry="5.5" fill="#fff"/><polygon points="14,14 18,14 16,16.5" fill="#fb923c"/>`,
+                23: `<circle cx="16" cy="16" r="5" fill="#fdf4ff" opacity="0.9"/><circle cx="16" cy="16" r="2" fill="#facc15"/>`,
+                24: `<rect x="9" y="13" width="14" height="11" rx="2" fill="#9333ea"/><line x1="16" y1="13" x2="16" y2="24" stroke="#fef08a" stroke-width="2"/><line x1="9" y1="18" x2="23" y2="18" stroke="#fef08a" stroke-width="2"/>`
+            };
+            return decos[day] || '';
+        }
+
+        function renderEnvelopes() {
+            const grid = document.getElementById('envelopes-grid');
+            document.getElementById('opened-count').textContent = `${openedDays.length} / 9`;
+
+            grid.innerHTML = daysData.map(item => {
+                const isOpened = openedDays.includes(item.day);
+                const themeClass = item.theme === 'lavender' ? 'env-lavender' : 'env-pink';
+
+                return `
+                    <button type="button" onclick="handleEnvelopeClick(${item.day}, event)" class="envelope-card ${themeClass} ${isOpened ? 'env-opened' : ''} aspect-[1.22/1] p-2 flex flex-col items-center justify-between cursor-pointer group">
+                        <!-- Solapa triangular superior del sobre -->
+                        <svg viewBox="0 0 200 110" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                            <path d="M0,0 L100,66 L200,0" fill="rgba(255,255,255,0.22)" stroke="rgba(76, 29, 149, 0.35)" stroke-width="2.5"/>
+                            <path d="M0,110 L75,55 M200,110 L125,55" stroke="rgba(76, 29, 149, 0.2)" stroke-width="1.8"/>
+                        </svg>
+
+                        <!-- Número grande del día -->
+                        <span class="relative z-10 font-sans text-2xl sm:text-4xl font-bold text-[#2e1065] drop-shadow-[0_1px_0_rgba(255,255,255,0.6)] mt-0.5">
+                            ${item.day}
+                        </span>
+
+                        <!-- Sello central de corazón -->
+                        <div class="relative z-10 -mt-1">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full ${isOpened ? 'bg-amber-300 text-purple-950' : 'bg-[#6b21a8] text-pink-200'} border border-white/60 flex items-center justify-center shadow-md text-xs sm:text-sm transition-transform group-hover:scale-110">
+                                ${isOpened ? '✨' : '♥'}
+                            </div>
+                        </div>
+
+                        <!-- Detalle inferior: decoración + candado numérico o estado abierto -->
+                        <div class="relative z-10 w-full flex items-center justify-between px-1">
+                            <svg viewBox="0 0 32 32" class="w-6 h-6 sm:w-7 sm:h-7">
+                                ${getDayDecorationSVG(item.day)}
+                            </svg>
+
+                            ${isOpened
+                                ? `<span class="text-[10px] font-bold bg-amber-300/90 text-purple-950 px-2 py-0.5 rounded-full shadow">Abierto</span>`
+                                : `<span class="inline-flex items-center gap-0.5 text-[10px] font-semibold bg-purple-950/75 text-pink-100 border border-white/30 px-1.5 py-0.5 rounded-md shadow">🔢 PIN</span>`
+                            }
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. LÓGICA DEL TECLADO NUMÉRICO DE SOBRE (4 DÍGITOS)
+        // ==========================================
+        function handleEnvelopeClick(day, event) {
+            const item = daysData.find(d => d.day === day);
+            if (!item) return;
+
+            if (openedDays.includes(day)) {
+                openGiftModal(item);
+                return;
+            }
+
+            activeDayForPin = day;
+            currentPinInput = "";
+            document.getElementById('pin-day-badge').textContent = `Sobre del ${day} de Diciembre`;
+            document.getElementById('pin-clue-text').textContent = `Pista: ${item.clue}`;
+            updatePinDots();
+            openModal('modal-pin');
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < currentPinInput.length) {
+                    dot.textContent = currentPinInput[idx];
+                    dot.classList.add('border-amber-300', 'bg-purple-800');
+                } else {
+                    dot.textContent = '•';
+                    dot.classList.remove('border-amber-300', 'bg-purple-800');
+                }
+            });
+        }
+
+        function pressDigit(digit) {
+            if (currentPinInput.length >= 4) return;
+            currentPinInput += digit;
+            updatePinDots();
+
+            if (currentPinInput.length === 4) {
+                setTimeout(verifyEnteredPin, 180);
+            }
+        }
+
+        function backspacePin() {
+            currentPinInput = currentPinInput.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            currentPinInput = "";
+            updatePinDots();
+        }
+
+        function verifyEnteredPin() {
+            const item = daysData.find(d => d.day === activeDayForPin);
+            if (!item) return;
+
+            if (currentPinInput === String(item.pin).trim()) {
+                closeModal('modal-pin');
+                if (!openedDays.includes(item.day)) {
+                    openedDays.push(item.day);
+                    saveOpenedState();
+                }
+                renderEnvelopes();
+
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                spawnSparkles(cx, cy, 34);
+                for (let i = 0; i < 4; i++) {
+                    spawnButterfly(cx + (Math.random() - 0.5) * 140, cy, false);
+                }
+
+                openGiftModal(item);
+            } else {
+                const card = document.getElementById('pin-card');
+                card.classList.remove('shake-error');
+                void card.offsetWidth;
+                card.classList.add('shake-error');
+                showToast('Código incorrecto... pídele la clave de hoy a Pochoclo ♡');
+                currentPinInput = "";
+                updatePinDots();
+            }
+        }
+
+        function openGiftModal(item) {
+            document.getElementById('gift-day-label').textContent = `${item.day} de Diciembre`;
+            document.getElementById('gift-title').textContent = item.title;
+            document.getElementById('gift-message').textContent = item.message;
+            document.getElementById('gift-reward').textContent = item.reward;
+
+            const editSingleBtn = document.getElementById('btn-edit-single-gift');
+            editSingleBtn.onclick = () => {
+                closeModal('modal-gift');
+                requestMasterAccess(item.day);
+            };
+
+            openModal('modal-gift');
+        }
+
+        // ==========================================
+        // 7. CONTRASEÑA MAESTRA Y TALLER DE POCHOCLO & TOPO
+        // ==========================================
+        function requestMasterAccess(dayToFocus = null) {
+            focusedEditDay = dayToFocus;
+            currentMasterInput = "";
+            updateMasterDots();
+            openModal('modal-master-pin');
+        }
+
+        function updateMasterDots() {
+            const dots = document.querySelectorAll('.master-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < currentMasterInput.length) {
+                    dot.textContent = '★';
+                    dot.classList.add('border-amber-300', 'bg-purple-800');
+                } else {
+                    dot.textContent = '•';
+                    dot.classList.remove('border-amber-300', 'bg-purple-800');
+                }
+            });
+        }
+
+        function pressMasterDigit(digit) {
+            if (currentMasterInput.length >= 4) return;
+            currentMasterInput += digit;
+            updateMasterDots();
+
+            if (currentMasterInput.length === 4) {
+                setTimeout(verifyMasterPin, 180);
+            }
+        }
+
+        function backspaceMasterPin() {
+            currentMasterInput = currentMasterInput.slice(0, -1);
+            updateMasterDots();
+        }
+
+        function clearMasterPin() {
+            currentMasterInput = "";
+            updateMasterDots();
+        }
+
+        function verifyMasterPin() {
+            if (currentMasterInput === String(masterPin).trim()) {
+                closeModal('modal-master-pin');
+                openCreatorModal(focusedEditDay);
+            } else {
+                const card = document.getElementById('master-pin-card');
+                card.classList.remove('shake-error');
+                void card.offsetWidth;
+                card.classList.add('shake-error');
+                showToast('Contraseña maestra incorrecta 🛡️');
+                currentMasterInput = "";
+                updateMasterDots();
+            }
+        }
+
+        function generateRandom4DigitPin(usedSet) {
+            let pin = "";
+            do {
+                pin = String(Math.floor(1000 + Math.random() * 9000));
+            } while (usedSet.has(pin));
+            usedSet.add(pin);
+            return pin;
+        }
+
+        function randomizeMasterPinInEditor() {
+            const used = new Set(daysData.map(d => String(d.pin)));
+            const newMaster = generateRandom4DigitPin(used);
+            const input = document.getElementById('edit-master-pin');
+            if (input) input.value = newMaster;
+            showToast(`🎲 Nueva clave maestra generada: ${newMaster}`);
+        }
+
+        function randomizeAllPinsInEditor() {
+            const used = new Set();
+            const masterInput = document.getElementById('edit-master-pin');
+            if (masterInput && /^\d{4}$/.test(masterInput.value)) {
+                used.add(masterInput.value);
+            }
+            daysData.forEach(item => {
+                const newPin = generateRandom4DigitPin(used);
+                const inputEl = document.getElementById(`edit-pin-${item.day}`);
+                if (inputEl) inputEl.value = newPin;
+            });
+            showToast('🎲 Nuevas claves numéricas aleatorias generadas');
+        }
+
+        function openCreatorModal(dayToFocus = null) {
+            const list = document.getElementById('creator-list');
+
+            const masterSecurityHtml = `
+                <div class="bg-gradient-to-r from-amber-500/20 via-purple-900/75 to-fuchsia-500/20 border border-amber-300/45 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-amber-200 text-sm">🛡️ Contraseña Maestra del Editor</span>
+                        <button type="button" onclick="randomizeMasterPinInEditor()" class="px-3 py-1 rounded-xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/40 text-xs font-semibold text-amber-100 transition cursor-pointer">
+                            🎲 Nueva clave maestra
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                        <div>
+                            <label class="block text-[11px] text-purple-200/80 mb-1">Clave maestra (4 dígitos para entrar a editar)</label>
+                            <input type="text" id="edit-master-pin" maxlength="4" pattern="[0-9]{4}" value="${escapeHtml(masterPin)}" class="w-full bg-purple-950 border border-amber-300/50 rounded-xl px-3 py-2 text-base font-mono font-bold text-amber-200 tracking-widest focus:outline-none">
+                        </div>
+                        <p class="text-[11px] text-purple-200/80 leading-relaxed">
+                            Guarda este número para que solo tú puedas entrar a editar claves, mensajes y regalos.
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            const songSectionHtml = `
+                <div class="bg-gradient-to-r from-pink-500/20 to-purple-900/70 border border-pink-300/35 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-pink-200 text-sm">🎵 Canción de Fondo de Pochoclo & Topo</span>
+                        <span class="text-[11px] text-purple-200/75">Opcional (MP3 o melodía integrada)</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-purple-200/80 mb-1">Nombre de la canción</label>
+                            <input type="text" id="edit-song-title" value="${escapeHtml(songConfig.title)}" placeholder="Ej: Perfect - Ed Sheeran" class="w-full bg-purple-950 border border-purple-300/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-300">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-purple-200/80 mb-1">Archivo MP3 en GitHub o enlace directo</label>
+                            <input type="text" id="edit-song-url" value="${escapeHtml(songConfig.url)}" placeholder="Ej: cancion.mp3 (vacío = cajita musical)" class="w-full bg-purple-950 border border-purple-300/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-300">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-950/75 border border-purple-300/25 rounded-2xl px-4 py-2.5">
+                    <span class="text-xs text-purple-200">¿Quieres generar códigos nuevos sin secuencia para todos los días?</span>
+                    <button type="button" onclick="randomizeAllPinsInEditor()" class="px-3 py-1.5 rounded-xl bg-fuchsia-500/30 hover:bg-fuchsia-500/45 border border-fuchsia-300/40 text-xs font-semibold text-pink-100 transition cursor-pointer">
+                        🎲 Aleatorizar claves diarias
+                    </button>
+                </div>
+            `;
+
+            const daysHtml = daysData.map(item => `
+                <div id="editor-day-card-${item.day}" class="bg-purple-950/70 border ${dayToFocus === item.day ? 'border-amber-300 ring-2 ring-amber-300/40' : 'border-purple-300/25'} rounded-2xl p-4 space-y-2.5 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-pink-200 text-sm">💌 Sobre del ${item.day} de Diciembre</span>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs text-amber-200 font-semibold">Clave numérica (4 dígitos):</label>
+                            <input type="text" id="edit-pin-${item.day}" maxlength="4" pattern="[0-9]{4}" value="${escapeHtml(item.pin)}" class="w-20 text-center bg-purple-900 border border-amber-300/50 rounded-lg px-2 py-1 text-sm font-mono font-bold text-amber-200 focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] text-purple-200/75 mb-1">Pista antes de abrir el sobre</label>
+                            <input type="text" id="edit-clue-${item.day}" value="${escapeHtml(item.clue)}" class="w-full bg-purple-900/60 border border-purple-300/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-purple-200/75 mb-1">Título de la carta</label>
+                            <input type="text" id="edit-title-${item.day}" value="${escapeHtml(item.title)}" class="w-full bg-purple-900/60 border border-purple-300/25 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-purple-200/75 mb-1">Mensaje romántico</label>
+                        <textarea id="edit-msg-${item.day}" rows="2" class="w-full bg-purple-900/60 border border-purple-300/25 rounded-xl px-3 py-1.5 text-xs text-white resize-none focus:outline-none">${escapeHtml(item.message)}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-amber-200/85 mb-1">🎁 Regalo / Vale sorpresa del día</label>
+                        <input type="text" id="edit-reward-${item.day}" value="${escapeHtml(item.reward)}" class="w-full bg-purple-900/60 border border-amber-300/30 rounded-xl px-3 py-1.5 text-xs text-amber-100 focus:outline-none">
+                    </div>
+                </div>
+            `).join('');
+
+            list.innerHTML = masterSecurityHtml + songSectionHtml + daysHtml;
+            openModal('modal-creator');
+
+            if (dayToFocus) {
+                setTimeout(() => {
+                    const targetEl = document.getElementById(`editor-day-card-${dayToFocus}`);
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 120);
+            }
+        }
+
+        function saveCreatorChanges() {
+            const newMaster = document.getElementById('edit-master-pin').value.replace(/\D/g, '').slice(0, 4);
+            if (newMaster.length !== 4) {
+                showToast('⚠️ La contraseña maestra debe tener 4 números');
+                return false;
+            }
+            masterPin = newMaster;
+            localStorage.setItem(STORAGE_KEY_MASTER, masterPin);
+
+            songConfig = {
+                title: document.getElementById('edit-song-title').value.trim() || DEFAULT_SONG_CONFIG.title,
+                url: document.getElementById('edit-song-url').value.trim()
+            };
+            localStorage.setItem(STORAGE_KEY_SONG, JSON.stringify(songConfig));
+            updateMusicButtonUI(isMusicPlaying);
+
+            for (const item of daysData) {
+                const rawPin = document.getElementById(`edit-pin-${item.day}`).value.replace(/\D/g, '').slice(0, 4);
+                if (rawPin.length !== 4) {
+                    showToast(`⚠️ La clave del día ${item.day} debe tener 4 números`);
+                    return false;
+                }
+                item.pin = rawPin;
+                item.clue = document.getElementById(`edit-clue-${item.day}`).value.trim() || item.clue;
+                item.title = document.getElementById(`edit-title-${item.day}`).value.trim() || item.title;
+                item.message = document.getElementById(`edit-msg-${item.day}`).value.trim() || item.message;
+                item.reward = document.getElementById(`edit-reward-${item.day}`).value.trim() || item.reward;
+            }
+            localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(daysData));
+            renderEnvelopes();
+            closeModal('modal-creator');
+            showToast('✅ ¡Cambios de Pochoclo & Topo guardados!');
+            return true;
+        }
+
+        function resetAllOpened() {
+            openedDays = [];
+            saveOpenedState();
+            renderEnvelopes();
+            showToast('🔒 Los 9 sobres se han cerrado de nuevo');
+        }
+
+        function exportHtmlForGithub() {
+            const ok = saveCreatorChanges();
+            if (!ok) return;
+
+            let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            fullHtml = fullHtml.replace(
+                /const DEFAULT_MASTER_PIN = "[^"]*";/,
+                `const DEFAULT_MASTER_PIN = "${masterPin}";`
+            );
+            fullHtml = fullHtml.replace(
+                /const DEFAULT_SONG_CONFIG = \{[\s\S]*?\};/,
+                `const DEFAULT_SONG_CONFIG = ${JSON.stringify(songConfig, null, 4)};`
+            );
+            fullHtml = fullHtml.replace(
+                /const DEFAULT_DAYS_DATA = \[[\s\S]*?\];/,
+                `const DEFAULT_DAYS_DATA = ${JSON.stringify(daysData, null, 4)};`
+            );
+
+            const ta = document.createElement('textarea');
+            ta.value = fullHtml;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 ¡Código HTML copiado! Pégalo en adviento.html en GitHub');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // 8. UTILIDADES DE MODALES, TECLADO FÍSICO Y TOAST
+        // ==========================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.remove('opacity-0', '-translate-y-2');
+            t.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.add('opacity-0', '-translate-y-2');
+                t.classList.remove('opacity-100', 'translate-y-0');
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            const d = document.createElement('div');
+            d.textContent = String(str ?? '');
+            return d.innerHTML;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const pinModalOpen = !document.getElementById('modal-pin').classList.contains('hidden');
+            const masterModalOpen = !document.getElementById('modal-master-pin').classList.contains('hidden');
+
+            if (pinModalOpen) {
+                if (e.key >= '0' && e.key <= '9') pressDigit(e.key);
+                if (e.key === 'Backspace') backspacePin();
+                if (e.key === 'Escape') closeModal('modal-pin');
+            } else if (masterModalOpen) {
+                if (e.key >= '0' && e.key <= '9') pressMasterDigit(e.key);
+                if (e.key === 'Backspace') backspaceMasterPin();
+                if (e.key === 'Escape') closeModal('modal-master-pin');
+            }
+        });
+
+        document.getElementById('btn-creator-mode').addEventListener('click', () => requestMasterAccess(null));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            initSkyAndButterflies();
+            initLiteraryQuotes();
+            renderEnvelopes();
+            setupAudioPlayer();
+            updateMusicButtonUI(false);
+        });
+    </script>
+</body>
+</html>
